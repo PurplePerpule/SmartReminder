@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Импорт из Excel</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <nav>
+            <a href="/">📋 Все напоминания</a>
+            <a href="/new">➕ Новое</a>
+            <a href="/upload">📥 Импорт Excel</a>
+        </nav>
+        <div class="container">
+            <div class="form-card">
+                <h1>Импорт из Excel</h1>
+                <form
+                    action="/upload"
+                    method="post"
+                    enctype="multipart/form-data"
+                >
+                    <div class="form-group">
+                        <label>Выберите файл .xlsx</label>
+                        <input
+                            type="file"
+                            name="excelfile"
+                            accept=".xlsx"
+                            required
+                        />
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Загрузить
+                    </button>
+                </form>
+                <div
+                    style="
+                        margin-top: 1.5rem;
+                        font-size: 0.9rem;
+                        color: #64748b;
+                    "
+                >
+                    <p><strong>Формат столбцов:</strong></p>
+                    <ul style="padding-left: 1.5rem">
+                        <li>A — Название</li>
+                        <li>B — Описание</li>
+                        <li>
+                            C — Дата (25.12.2025 18:00, завтра, через 3 дня…)
+                        </li>
+                        <li>D — Приоритет (low / normal / high)</li>
+                        <li>E — Повтор (daily, weekly, monthly)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

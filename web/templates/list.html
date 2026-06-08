@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умные напоминания – Список</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">📋 Все напоминания</a>
+        <a href="/new">➕ Новое</a>
+        <a href="/upload">📥 Импорт Excel</a>
+    </nav>
+    <div class="container">
+        <div class="filters">
+            <a href="/?status=pending" class="{{if eq .Filter "pending"}}active{{end}}">Активные</a>
+            <a href="/?status=done" class="{{if eq .Filter "done"}}active{{end}}">Завершённые</a>
+            <a href="/?status=all" class="{{if eq .Filter "all"}}active{{end}}">Все</a>
+        </div>
+        <h1>Мои напоминания</h1>
+        {{if .Reminders}}
+        <div class="reminder-grid">
+            {{range .Reminders}}
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-title">
+                        {{.Title}}
+                        <span class="badge priority-{{.Priority}}">{{.Priority}}</span>
+                        {{if eq .Status "done"}}<span class="badge status-done">✓ Выполнено</span>{{end}}
+                    </div>
+                    {{if .Description}}<div class="card-desc">{{.Description}}</div>{{end}}
+                    <div class="card-meta">
+                        📅 {{.DueDate.Format "02.01.2006 15:04"}}
+                        {{if .RepeatRule.Valid}} | 🔁 {{.RepeatRule.String}}{{end}}
+                    </div>
+                </div>
+                <div class="card-actions">
+                    {{if ne .Status "done"}}
+                    <a href="/done/{{.ID}}" class="btn btn-success btn-sm" title="Пометить выполненным">✓</a>
+                    {{end}}
+                    <a href="/edit/{{.ID}}" class="btn btn-outline btn-sm">✏️</a>
+                    <form method="post" action="/delete/{{.ID}}" onsubmit="return confirm('Удалить напоминание?')">
+                        <button type="submit" class="btn btn-danger btn-sm">🗑️</button>
+                    </form>
+                </div>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <p>Нет напоминаний. <a href="/new">Создайте первое</a> или <a href="/upload">импортируйте из Excel</a>.</p>
+        {{end}}
+    </div>
+</body>
+</html>

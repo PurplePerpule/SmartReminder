@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{if .}}Редактирование{{else}}Новое напоминание{{end}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/">📋 Все напоминания</a>
+        <a href="/new">➕ Новое</a>
+        <a href="/upload">📥 Импорт Excel</a>
+    </nav>
+    <div class="container">
+        <div class="form-card">
+            <h1>{{if .}}Редактирование{{else}}Новое напоминание{{end}}</h1>
+            <form method="post">
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" name="title" value="{{if .}}{{.Title}}{{end}}" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea name="description" rows="3">{{if .}}{{.Description}}{{end}}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Дата и время</label>
+                    <input type="datetime-local" name="due_date" value="{{if .}}{{.DueDate.Format "2006-01-02T15:04"}}{{end}}" required>
+                </div>
+                <div class="form-group">
+                    <label>Приоритет</label>
+                    <select name="priority">
+                        <option value="normal" {{if and . (eq .Priority "normal")}}selected{{end}}>Обычный</option>
+                        <option value="high" {{if and . (eq .Priority "high")}}selected{{end}}>Высокий</option>
+                        <option value="low" {{if and . (eq .Priority "low")}}selected{{end}}>Низкий</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Повтор</label>
+                    <input type="text" name="repeat_rule" value="{{if .RepeatRule.Valid}}{{.RepeatRule.String}}{{end}}" placeholder="daily, weekly, monthly (или пусто)">
+                </div>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+                <a href="/" class="btn btn-outline" style="margin-left:0.5rem">Отмена</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
